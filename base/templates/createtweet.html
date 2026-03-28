@@ -1,0 +1,32 @@
+{% extends "main.html" %}
+{% load static %}
+{% block title %}home{% endblock %}
+
+{% block content %}
+   {% if form.instance.id %}
+   <h2>update your form</h2>
+   <div>
+    <form action="" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit" class="btn btn-warning">update</button>
+        <a href="{% url "home" %}" class="btn btn-danger">cancel</a>
+    </form>
+    
+  </div>
+   
+   {% else %}
+   <h1>create tweet form</h1>
+
+  <div class="createform">
+    <form action="" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit" class="btn btn-warning">Create tweet</button>
+        <a href="{% url "home" %}" class="btn btn-danger">cancel</a>
+    </form>
+
+  </div>
+   {% endif %}
+  
+{% endblock %}

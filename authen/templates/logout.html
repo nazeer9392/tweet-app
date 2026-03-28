@@ -1,0 +1,14 @@
+{% extends "main.html" %}
+{% load static %}
+{% block title %}logout-page{% endblock %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="text-center">
+       <div class="card p-4 shadow" style="max-width: 400px;">
+         <h3 class="mb-3">You have been logged out</h3>
+         <p class="text-muted">Thank you for visiting. See you again soon!</p>
+         <a href="{% url "login" %}" class="btn btn-primary w-100">Login Again</a>
+       </div>
+     </div>
+   </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "main.html" %}
+{% load static %}
+{% block title %} Login-page{% endblock %}
+{% block content %}
+<div class="container">
+  {% if bool %}
+  <div class=" text-dark p-4 mt-5 text-center w-50 ">
+   <h1>Invalid credentials!</h1>
+   <h5>You are not a registered user, <a href="{% url "register" %}" class="text-decoration-none fs-6 text-success"><h3>Click to register</h3></a></h5>
+  </div>
+{% endif %}
+	<div class="screen">
+		<div class="screen__content">
+			<form class="login" method='POST'>
+				{% csrf_token %}
+				<div class="login__field">
+					<i class="login__icon fas fa-user"></i>
+					<input type="text" class="login__input" placeholder="Email" name="email">  
+				</div>
+				<div class="login__field">
+					<i class="login__icon fas fa-lock"></i>
+					<input type="password" class="login__input " placeholder="Password" name='password'>
+				</div>
+				<button class="button login__submit">
+					<span class="button__text text-dark">Log In Now</span>
+					<i class="button__icon fas fa-chevron-right"></i>
+				</button>				
+        <button class="button login__submit">
+					<a href="{% url "register" %}" class='button-text text-dark'>Signup Now</a>
+					{% comment %} <i class="button__icon fas fa-chevron-right"></i> {% endcomment %}
+				</button>	
+        
+			</form>
+			 {% comment %} <div class="social-login">
+				<h3>log in via</h3>
+				
+			</div>  {% endcomment %}
+		</div>
+		<div class="screen__background">
+			<span class="screen__background__shape screen__background__shape4"></span>
+			<span class="screen__background__shape screen__background__shape3"></span>		
+			<span class="screen__background__shape screen__background__shape2"></span>
+			<span class="screen__background__shape screen__background__shape1"></span>
+		</div>		
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "main.html" %}
+{% load static %}
+{% block title %}home{% endblock %}
+
+{% block content %}
+<div class="google-container">
+    <form class="search-form" action="{% url "search_results" %}" method="GET">
+        {% csrf_token %}
+      <input type="text" name="search" class="search-input" placeholder="Search.....">
+      
+    </form>
+    {% comment %} <a href="{% url "create" %}"><button class="btn btn-dark p-3 fw-bold">create Tweet</button></a> {% endcomment %}
+  </div>
+
+<div class="container-fluid mt-3" >
+    {% if results %}
+    <div class="row " >
+        {% for i in results %}
+        <div class="col-sm-12 col-md-8 col-lg-4 ">
+            <div class="card mb-4 ">
+                <div class="card-body " >
+                  <p>@posted_by_{{request.user.fullname}}</p>
+                    <a href=""><img src="{{i.image.url}}" style=" width:100%;height:250px;" alt=""></a>
+                </div>
+                <div class="card-footer">
+                    
+                    <h4>{{i.twt}}</h4>
+                    <h5>{{i.posted_at}}</h5>
+                    
+                </div>
+               <div class="d-flex ">  
+                <a href="{% url "twt_update" i.id %}" class='btn btn-warning w-25 m-auto '>Edit</a>
+                <a href="{% url "dlt" i.id %}" class='btn btn-danger  w-25 m-auto'>Delete</a>
+               </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>no results found</p>
+    {% endif %}
+</div>
+  
+{% endblock %}
