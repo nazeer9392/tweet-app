@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-9x68ogx0=rzp8qpaf5n3f@m9s2^me#if)m-d%x(ynkz#(_3#09
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -44,6 +44,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -123,6 +124,7 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS=[
     os.path.join(BASE_DIR,'static')
 ]
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL='/images/'
 MEDIA_ROOT=BASE_DIR/'static/images'
 # Default primary key field type
